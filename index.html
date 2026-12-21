@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VION Universe</title>
+
+<style>
+:root {
+  --bg: #171411;
+  --panel: #211d19;
+  --cream: #e9dfd0;
+  --muted: #a89c8e;
+  --wine: #754b48;
+  --line: #3a312a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 7%;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 27px;
+  letter-spacing: 6px;
+}
+
+.logo span {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+nav a:hover {
+  color: var(--cream);
+}
+
+.login {
+  border: 1px solid var(--wine);
+  padding: 12px 20px;
+  color: var(--cream);
+}
+
+.hero {
+  padding: 100px 7% 90px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, #342620 0%, #171411 70%);
+}
+
+.eyebrow {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #b69a83;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 82px);
+  font-weight: normal;
+  line-height: 1.05;
+}
+
+h1 em {
+  color: #b69a83;
+  font-weight: normal;
+}
+
+.hero p {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 520px;
+  margin: 25px auto 35px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 15px 28px;
+  background: var(--wine);
+  color: var(--cream);
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.btn:hover {
+  background: #90635e;
+}
+
+.section {
+  padding: 70px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: 35px;
+  font-weight: normal;
+}
+
+.section-title p {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 35px 28px;
+  min-height: 240px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  border-color: var(--wine);
+  transform: translateY(-4px);
+}
+
+.card .number {
+  color: #a88b73;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-family: Arial, sans-serif;
+}
+
+.card h3 {
+  font-size: 26px;
+  font-weight: normal;
+  margin: 25px 0 15px;
+}
+
+.card p {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.card a {
+  display: inline-block;
+  color: #c3a58b;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  margin-top: 25px;
+  text-decoration: none;
+}
+
+.about {
+  background: #211c18;
+  text-align: center;
+  padding: 80px 7%;
+}
+
+.about h2 {
+  font-size: 38px;
+  font-weight: normal;
+}
+
+.about p {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 2;
+  max-width: 600px;
+  margin: 25px auto;
+}
+
+footer {
+  padding: 35px 7%;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+footer p {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 75px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    VION
+    <span>UNIVERSE</span>
+  </div>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#universo">Universo</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#acceso" class="login">Iniciar sesión</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="eyebrow">WELCOME TO VION UNIVERSE</div>
+
+  <h1>More than a world.<br>
+  <em>A whole universe.</em></h1>
+
+  <p>
+    Un espacio creado para conectar, descubrir y vivir
+    todo lo que forma parte de VION.
+    Tu lugar comienza aquí.
+  </p>
+
+  <a href="#universo" class="btn">EXPLORAR UNIVERSO</a>
+</section>
+
+<section class="section" id="universo">
+  <div class="section-title">
+    <h2>Discover VION</h2>
+    <p>Un universo. Diferentes experiencias.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="number">01 / OFFICIAL</div>
+      <h3>VION Official</h3>
+      <p>
+        Noticias, convocatorias, eventos, anuncios
+        y todo lo que sucede dentro de VION.
+      </p>
+      <a href="#acceso">DESCUBRIR →</a>
+    </div>
+
+    <div class="card">
+      <div class="number">02 / SOUND</div>
+      <h3>VION Sound</h3>
+      <p>
+        Música, artistas, playlists y un espacio
+        para descubrir nuevas experiencias sonoras.
+      </p>
+      <a href="#acceso">DESCUBRIR →</a>
+    </div>
+
+    <div class="card">
+      <div class="number">03 / PAY</div>
+      <h3>VION Pay</h3>
+      <p>
+        Un universo digital de economía, colecciones,
+        artículos y experiencias virtuales.
+      </p>
+      <a href="#acceso">DESCUBRIR →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="eyebrow">OUR WORLD</div>
+  <h2>Welcome to our universe.</h2>
+
+  <p>
+    VION Universe es el punto de encuentro de todo
+    nuestro mundo. Una plataforma donde la comunidad,
+    la creatividad y las experiencias se unen
+    para construir algo más grande.
+  </p>
+</section>
+
+<section class="section" id="acceso" style="text-align:center">
+  <div class="section-title">
+    <h2>Your universe awaits.</h2>
+    <p>Muy pronto podrás formar parte de VION Universe.</p>
+  </div>
+
+  <a href="#inicio" class="btn">COMING SOON</a>
+</section>
+
+<footer>
+  <p>VION UNIVERSE · VION ENTERTAINMENT</p>
+  <p>WHERE TALENT FINDS ITS STAGE.</p>
+  <p style="margin-top:12px">© 2026 VION. ALL RIGHTS RESERVED.</p>
+</footer>
+
+</body>
+</html>

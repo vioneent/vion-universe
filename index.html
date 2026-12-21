@@ -117,6 +117,8 @@ h1 em {
   font-family: Arial, sans-serif;
   font-size: 12px;
   letter-spacing: 1px;
+  border: none;
+  cursor: pointer;
 }
 
 .btn:hover {
@@ -212,6 +214,93 @@ h1 em {
   margin: 25px auto;
 }
 
+/* ACCESO Y REGISTRO */
+
+.auth-section {
+  padding: 80px 7%;
+  background: #1b1714;
+}
+
+.auth-box {
+  max-width: 450px;
+  margin: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 35px;
+}
+
+.auth-box h2 {
+  font-weight: normal;
+  font-size: 32px;
+  text-align: center;
+}
+
+.auth-box .subtitle {
+  color: var(--muted);
+  font: 12px Arial, sans-serif;
+  text-align: center;
+  margin: 15px 0 30px;
+  line-height: 1.7;
+}
+
+.auth-box label {
+  display: block;
+  color: var(--muted);
+  font: 12px Arial, sans-serif;
+  margin: 18px 0 8px;
+}
+
+.auth-box input {
+  width: 100%;
+  background: #171411;
+  border: 1px solid var(--line);
+  padding: 13px;
+  color: var(--cream);
+  font: 14px Arial, sans-serif;
+  outline: none;
+}
+
+.auth-box input:focus {
+  border-color: var(--wine);
+}
+
+.auth-box button {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.switch {
+  display: block;
+  text-align: center;
+  color: #c3a58b;
+  font: 12px Arial, sans-serif;
+  margin-top: 22px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+#message {
+  font: 12px Arial, sans-serif;
+  line-height: 1.8;
+  margin-top: 20px;
+  text-align: center;
+  color: #c3a58b;
+  overflow-wrap: anywhere;
+}
+
+#account {
+  display: none;
+  text-align: center;
+}
+
+#account p {
+  font: 13px Arial, sans-serif;
+  color: var(--muted);
+  margin: 20px 0;
+  line-height: 1.8;
+}
+
 footer {
   padding: 35px 7%;
   text-align: center;
@@ -245,6 +334,10 @@ footer p {
   .hero {
     padding: 75px 6%;
   }
+
+  .auth-box {
+    padding: 25px;
+  }
 }
 </style>
 </head>
@@ -261,7 +354,7 @@ footer p {
     <a href="#inicio">Inicio</a>
     <a href="#universo">Universo</a>
     <a href="#nosotros">Nosotros</a>
-    <a href="#acceso" class="login">Iniciar sesión</a>
+    <a href="#acceso" class="login">Mi cuenta</a>
   </nav>
 </header>
 
@@ -287,37 +380,26 @@ footer p {
   </div>
 
   <div class="cards">
-
     <div class="card">
       <div class="number">01 / OFFICIAL</div>
       <h3>VION Official</h3>
-      <p>
-        Noticias, convocatorias, eventos, anuncios
-        y todo lo que sucede dentro de VION.
-      </p>
+      <p>Noticias, convocatorias, eventos, anuncios y todo lo que sucede dentro de VION.</p>
       <a href="#acceso">DESCUBRIR →</a>
     </div>
 
     <div class="card">
       <div class="number">02 / SOUND</div>
       <h3>VION Sound</h3>
-      <p>
-        Música, artistas, playlists y un espacio
-        para descubrir nuevas experiencias sonoras.
-      </p>
+      <p>Música, artistas, playlists y un espacio para descubrir nuevas experiencias sonoras.</p>
       <a href="#acceso">DESCUBRIR →</a>
     </div>
 
     <div class="card">
       <div class="number">03 / PAY</div>
       <h3>VION Pay</h3>
-      <p>
-        Un universo digital de economía, colecciones,
-        artículos y experiencias virtuales.
-      </p>
+      <p>Un universo digital de economía, colecciones, artículos y experiencias virtuales.</p>
       <a href="#acceso">DESCUBRIR →</a>
     </div>
-
   </div>
 </section>
 
@@ -333,13 +415,52 @@ footer p {
   </p>
 </section>
 
-<section class="section" id="acceso" style="text-align:center">
-  <div class="section-title">
-    <h2>Your universe awaits.</h2>
-    <p>Muy pronto podrás formar parte de VION Universe.</p>
-  </div>
+<section class="auth-section" id="acceso">
+  <div class="auth-box">
+    <div id="authForm">
+      <h2 id="formTitle">Join the Universe.</h2>
+      <p class="subtitle" id="formSubtitle">
+        Crea tu cuenta y comienza tu experiencia en VION.
+      </p>
 
-  <a href="#inicio" class="btn">COMING SOON</a>
+      <form id="signupForm">
+        <div id="nameField">
+          <label for="displayName">Nombre de usuario</label>
+          <input id="displayName" type="text"
+            placeholder="Tu nombre en VION"
+            maxlength="30" autocomplete="nickname"
+            required>
+        </div>
+
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email"
+          placeholder="tu@correo.com"
+          autocomplete="email" required>
+
+        <label for="password">Contraseña</label>
+        <input id="password" type="password"
+          placeholder="Mínimo 6 caracteres"
+          minlength="6" autocomplete="new-password"
+          required>
+
+        <button class="btn" type="submit" id="submitBtn">
+          CREAR CUENTA
+        </button>
+      </form>
+
+      <button class="switch" id="switchMode" type="button">
+        ¿Ya tienes cuenta? Inicia sesión
+      </button>
+
+      <div id="message" role="status"></div>
+    </div>
+
+    <div id="account">
+      <h2>Welcome to VION.</h2>
+      <p id="welcomeMessage">Ya estás dentro de tu universo.</p>
+      <button class="btn" id="logoutBtn">CERRAR SESIÓN</button>
+    </div>
+  </div>
 </section>
 
 <footer>
@@ -347,6 +468,160 @@ footer p {
   <p>WHERE TALENT FINDS ITS STAGE.</p>
   <p style="margin-top:12px">© 2026 VION. ALL RIGHTS RESERVED.</p>
 </footer>
+
+<script type="module">
+import { createClient } from
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL =
+  'https://clolgobwhdivpdfedtll.supabase.co';
+
+const SUPABASE_KEY =
+  'sb_publicable_JaNC3qQdKyaFwkBKWDrXaQ_fibPHtqX';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let isSignup = true;
+
+const form = document.getElementById('signupForm');
+const nameField = document.getElementById('nameField');
+const displayName = document.getElementById('displayName');
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+const formTitle = document.getElementById('formTitle');
+const formSubtitle = document.getElementById('formSubtitle');
+const submitBtn = document.getElementById('submitBtn');
+const switchMode = document.getElementById('switchMode');
+const message = document.getElementById('message');
+const authForm = document.getElementById('authForm');
+const account = document.getElementById('account');
+const welcomeMessage = document.getElementById('welcomeMessage');
+const logoutBtn = document.getElementById('logoutBtn');
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+function setMode(signup) {
+  isSignup = signup;
+
+  nameField.style.display = signup ? 'block' : 'none';
+  displayName.required = signup;
+
+  formTitle.textContent = signup
+    ? 'Join the Universe.'
+    : 'Welcome back.';
+
+  formSubtitle.textContent = signup
+    ? 'Crea tu cuenta y comienza tu experiencia en VION.'
+    : 'Inicia sesión para entrar a tu universo.';
+
+  submitBtn.textContent = signup
+    ? 'CREAR CUENTA'
+    : 'INICIAR SESIÓN';
+
+  switchMode.textContent = signup
+    ? '¿Ya tienes cuenta? Inicia sesión'
+    : '¿No tienes cuenta? Regístrate';
+
+  password.autocomplete = signup
+    ? 'new-password'
+    : 'current-password';
+
+  showMessage('');
+}
+
+switchMode.addEventListener('click', () => {
+  setMode(!isSignup);
+});
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  submitBtn.disabled = true;
+  showMessage('Procesando...');
+
+  try {
+    if (isSignup) {
+      const name = displayName.value.trim();
+
+      const { data, error } = await supabase.auth.signUp({
+        email: email.value.trim(),
+        password: password.value,
+        options: {
+          data: {
+            display_name: name
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        showMessage('¡Tu cuenta fue creada!');
+      } else {
+        showMessage(
+          '¡Registro realizado! Revisa tu correo para confirmar tu cuenta antes de iniciar sesión.'
+        );
+      }
+    } else {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.value.trim(),
+        password: password.value
+      });
+
+      if (error) throw error;
+
+      showMessage('¡Bienvenida de nuevo!');
+    }
+  } catch (error) {
+    showMessage('No se pudo completar: ' + error.message);
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+async function updateAccount(session) {
+  if (session) {
+    authForm.style.display = 'none';
+    account.style.display = 'block';
+
+    const name =
+      session.user.user_metadata?.display_name ||
+      session.user.email;
+
+    welcomeMessage.textContent =
+      'Has iniciado sesión como ' + name +
+      '. Tu universo comienza aquí.';
+  } else {
+    authForm.style.display = 'block';
+    account.style.display = 'none';
+  }
+}
+
+logoutBtn.addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    showMessage(error.message);
+  } else {
+    setMode(false);
+    updateAccount(null);
+  }
+});
+
+supabase.auth.onAuthStateChange((event, session) => {
+  updateAccount(session);
+});
+
+const { data: initialSession } =
+  await supabase.auth.getSession();
+
+updateAccount(initialSession.session);
+</script>
 
 </body>
 </html>
